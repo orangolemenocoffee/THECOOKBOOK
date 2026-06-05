@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THE COOKBOOK | Desserts</title>
+  <link rel="stylesheet" href="main_st.css" />
+  <style>
+    :root {
+      --primary-color: #ff6347;
+      --card-border-color: #e0e0e0;
+      --card-bg-color: #ffffff;
+      --text-color: #333;
+      --perfected-color: #f59e0b;
+      --dark-gray: #555;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--white); color: var(--text-color); font-family: Arial, sans-serif; }
+    header.main-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid #eee; }
+    .logo { font-weight: 700; font-size: 26px; color: var(--primary-color); }
+    nav.main-nav ul { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0; }
+    nav.main-nav a { text-decoration: none; color: #333; font-weight: 500; }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 24px 0; }
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; padding-top: 20px; }
+    .recipe-card { background-color: var(--card-bg-color); border: 1px solid var(--card-border-color); border-radius: 8px; overflow: hidden; padding-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: relative; }
+    .card-image-container { width: 100%; padding-top: 75%; position: relative; overflow: hidden; }
+    .recipe-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease-in-out; }
+    .recipe-card:hover .recipe-image { transform: scale(1.05); }
+    .recipe-title { font-size: 1.1rem; font-weight: 600; margin: 15px 15px 5px 15px; }
+    .recipe-title a { color: var(--text-color); text-decoration: none; display: block; }
+    .recipe-title a:hover { text-decoration: underline; }
+    .recipe-status { margin: 0 15px 15px 15px; font-size: 0.9rem; color: var(--dark-gray); }
+    .dot { height: 8px; width: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    .perfected { background-color: var(--perfected-color); }
+
+    /* 3-dot menu styling */
+    .menu-dots {
+      position: absolute; top: 12px; right: 14px;
+      cursor: pointer; font-size: 20px; color: #666;
+      z-index: 5;
+      padding: 2px 4px;
+    }
+    .card-menu {
+      display: none; position: absolute; top: 38px; right: 12px;
+      background: #fff; border: 1px solid #ccc; border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.1); min-width: 90px; z-index: 10;
+    }
+    .menu-item-delete {
+      padding: 8px 12px; color: #d00; cursor: pointer; text-align: left; background: none; border: none;
+    }
+    .menu-item-delete:hover { background: #ffe7e7; }
+  </style>
+</head>
+<body>
+  <header class="main-header" role="banner">
+    <div class="logo">THE COOKBOOK</div>
+    <nav class="main-nav" role="navigation" aria-label="Main">
+      <ul>
+        <li><a href="./main.html">HOME</a></li>
+        <li><a href="./author.html">AUTHOR</a></li>
+        <li><a href="./proj.html">PROJECT DETAILS</a></li>
+        <li><a href="./new.html">ADD RECIPE</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <div>
+      <h1 style="text-transform:uppercase;font-family: 'Times New Roman', Times, serif;"> Desserts</h1>
+      <hr width="70%" align="left" style="height:10px;color:red;background-color:red" />
+    </div>
+    <br /><br />
+    <section id="recipe-grid" class="recipe-grid"></section>
+  </main>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('recipe-grid');
+    const recipes = JSON.parse(localStorage.getItem('desserts_recipes') || '[]');
+    if (recipes.length === 0) {
+      grid.innerHTML = "<p>No recipes found. <a href='new.html'>Add some recipes</a>.</p>";
+      return;
+    }
+
+    grid.innerHTML = '';
+
+    recipes.forEach(recipe => {
+      const card = document.createElement('div');
+      card.className = 'recipe-card';
+
+      card.innerHTML = `
+        <div class="card-image-container">
+          <img src="${recipe.image}" alt="${recipe.title}" class="recipe-image">
+          <div class="menu-dots" title="Options" aria-label="More options">&#8942;</div>
+          <div class="card-menu" role="menu" aria-label="Card actions">
+            <button class="menu-item-delete" role="menuitem">Delete</button>
+          </div>
+        </div>
+        <h3 class="recipe-title">
+          <a href="#">${recipe.title}</a>
+        </h3>
+        <div class="recipe-status">
+          <span class="dot perfected"></span> ${recipe.description}
+        </div>
+      `;
+
+      // 3-dot menu interactions
+      const dots = card.querySelector('.menu-dots');
+      const menu = card.querySelector('.card-menu');
+      dots.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+      });
+      document.addEventListener('click', () => { menu.style.display = 'none'; });
+      menu.addEventListener('click', (e) => e.stopPropagation());
+
+      // Delete handler
+      const delBtn = card.querySelector('.menu-item-delete');
+      delBtn.addEventListener('click', () => {
+        if (confirm(`Delete "${recipe.title}"?`)) {
+          const updated = recipes.filter(r => r.id !== recipe.id);
+          localStorage.setItem('desserts_recipes', JSON.stringify(updated));
+          card.remove();
+          if (updated.length === 0) {
+            grid.innerHTML = "<p>No recipes found. <a href='new.html'>Add some recipes</a>.</p>";
+          }
+        }
+        menu.style.display = 'none';
+      });
+
+      grid.appendChild(card);
+    });
+  });
+  </script>
+</body>
+</html>

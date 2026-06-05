@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE COOKBOOK</title>
+    <link rel="stylesheet" href="main_st.css">
+    </head>
+<body>
+<main class="js">
+
+    <button>
+        
+    </button>
+</main>
+    <header class="main-header">
+        <div class="logo">THE COOKBOOK </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="./main.html">HOME</a></li>
+                <li><a href="./author.html">AUTHOR</a></li>
+                <li><a href="./proj.html">PROJECT DETAILS</a></li>
+                <li><a href="./new.html">ADD RECIPE</a></li>
+                <li><a href="./delete.html">DELETE RECIPE</a></li>
+               
+            </ul>
+        </nav>
+        
+    </header>
+<section class="hero-image-section">
+        <div class="hero-image-container">
+            <img src="./Pictures/Изображения_ просматривайте стоковые фотографии, векторные изображения и видео в количестве 49,455.jpg" 
+                 alt="Collage of various delicious food and cuisines" 
+                 class="hero-image">
+        </div>
+</section>
+    <main class="container">
+
+        <section class="controls-bar">
+            <h1 class="page-title">
+                
+            </h1>
+            
+        </section>
+
+<div >
+    <h1 style="text-transform:uppercase;font-family: 'Times New Roman', Times, serif;">Explore the delicious recipes</h1>
+    
+    <hr width="70%" align="left" style="height:10px;color:red;background-color:red">
+</div>
+<br>
+<br>
+
+        <section id="favorites-grid" class="recipe-grid">
+        
+
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/12 Easy Pasta Recipes for Quick and Delicious Dinner Ideas.jpg" alt="Cashew Vegan Rice" class="recipe-image">
+                </div>
+                
+                <h3 class="recipe-title"><a href="./pasta.html" style="color:black; text-decoration: none;">PASTA</a></h3>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/76fe1526-3fc2-4173-98a8-1a36030dad4f.jpg" alt="Smoked Salmon Salad Sandwich" class="recipe-image">
+                </div>
+                <h3 class="recipe-title"><a href="./pizza.html" style="color:black; text-decoration: none;">PIZZA</a></h3>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/9df0aa5c-e2da-4c67-98bf-9e4e97fef16c.jpg" alt="Salmon in Creamy Sun Dried Tomato Sauce" class="recipe-image">
+                </div>
+                <h3 class="recipe-title"><a href="./curries.html" style="color:black; text-decoration: none;">CURRIES</a></h3>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/348d7a92-8c47-4394-bbaf-e0c9a76a7f55.jpg" alt="Cashew Vegan Rice" class="recipe-image">
+                </div>
+                
+                <h3 class="recipe-title"><a href="./fried.html" style="color:black; text-decoration: none;">FRIED DISHES</a></h3>
+            </div>
+
+                     
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/b6fe0812-edc5-49d4-8ed8-fbd46921c549.jpg" alt="Healthy Jam Waffle Breakfast" class="recipe-image">
+                </div>
+                <h3 class="recipe-title"><a href="./drinks.html" style="color:black; text-decoration: none;">DRINKS</a></h3>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/Cajun Fries _ Diethood Check more at….jpg" alt="Chocolate and Banana Jar Cake" class="recipe-image">
+                </div>
+                <h3 class="recipe-title"><a href="./snacks.html" style="color:black; text-decoration: none;">SNACKS</a></h3>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/Easy Mexican Rice Recipe.jpg" alt="Caramel Blueberry Scones" class="recipe-image">
+                </div>
+                <h3 class="recipe-title"><a href="./rice.html" style="color:black; text-decoration: none;">RICE DISHES</a></h3>
+            </div>
+            
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/Warm up with a comforting bowl of tomato soup….jpg" alt="Blueberry Carrot Cake" class="recipe-image">
+                </div>
+                <h3 class="recipe-title"> <a href="./soups.html" style="color:black; text-decoration: none;">SOUPS</a> </h3>
+            </div>
+
+            <div class="recipe-card">
+                <div class="card-image-container">
+                    <img src="./Pictures/Tiramisu.jpg" alt="Blueberry Carrot Cake" class="recipe-image">
+                </div>
+                <h3 class="recipe-title"> <a href="./desserts.html" style="color:black; text-decoration: none;">DESSERTS</a></h3>
+            </div>
+
+        </section>
+
+
+
+        <!-- snippet inside main.html where you want the cards -->
+<section id="recipe-grid" class="recipe-grid"></section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('recipe-grid');
+  const recipes = JSON.parse(localStorage.getItem('recipes') || '[]');
+
+  
+
+  // Build cards
+  recipes.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'recipe-card';
+    card.innerHTML = `
+      <div class="card-image-container">
+        <img src="${r.image}" alt="${escapeHtml(r.title)}" class="recipe-image">
+      </div>
+      <h3 class="recipe-title">${escapeHtml(r.title)}</h3>
+      <p class="recipe-category">${escapeHtml(r.category)}</p>
+      <p class="recipe-desc">${escapeHtml(r.description)}</p>
+      <div class="card-actions">
+        <button class="edit-btn" data-id="${r.id}">Edit</button>
+        <button class="delete-btn" data-id="${r.id}">Delete</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Delete handler (delegation)
+  grid.addEventListener('click', (e) => {
+    if (e.target.matches('.delete-btn')) {
+      const id = Number(e.target.dataset.id);
+      if (!confirm('Delete this recipe?')) return;
+      const all = JSON.parse(localStorage.getItem('recipes') || '[]');
+      const filtered = all.filter(x => x.id !== id);
+      localStorage.setItem('recipes', JSON.stringify(filtered));
+      location.reload();
+    }
+    if (e.target.matches('.edit-btn')) {
+      const id = Number(e.target.dataset.id);
+      // Simple edit flow -> put values into new.html via sessionStorage and open form
+      const all = JSON.parse(localStorage.getItem('recipes') || '[]');
+      const recipe = all.find(x => x.id === id);
+      if (!recipe) return alert('Recipe not found');
+      sessionStorage.setItem('editingRecipe', JSON.stringify(recipe));
+      window.location.href = 'new.html';
+    }
+  });
+
+  function escapeHtml(s) {
+    if (!s) return '';
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+});
+</script>
+
+
+
+    </main>
+    
+</body>
+</html>

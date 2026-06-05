@@ -1,0 +1,210 @@
+/* Basic Reset and Variables */
+:root {
+    --primary-color: #ff6347; /* A tomato-red color, common for food sites */
+    --text-color: #333;
+    --light-gray: #f8f8f8;
+    --dark-gray: #555;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-color);
+}
+
+.container {
+    /* Centralizes content and provides padding */
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* --- Header Styling --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    border-bottom: 1px solid var(--light-gray);
+    background-color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: var(--dark-gray);
+    padding: 0 15px;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.main-nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+.header-icons .icon {
+    font-size: 1.1rem;
+    margin-left: 15px;
+    cursor: pointer;
+    color: var(--dark-gray);
+}
+
+
+/* --- Controls Bar (Favorites Title & Sort) --- */
+.controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 0 20px 0;
+}
+
+.page-title {
+    font-size: 2.2rem;
+    font-weight: 500;
+}
+
+.heart-icon {
+    font-size: 2.2rem;
+    margin-right: 10px;
+    /* Use a color that makes the heart stand out, like a slightly darker red */
+    color: #cc0000; 
+}
+
+.sort-dropdown select {
+    padding: 10px 25px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: var(--white);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* --- Actions Bar (Count & Buttons) --- */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--light-gray);
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+}
+
+.action-buttons .action-btn {
+    background: none;
+    border: none;
+    color: var(--dark-gray);
+    cursor: pointer;
+    margin-left: 15px;
+    padding: 5px 10px;
+    transition: color 0.2s;
+}
+
+.action-buttons .action-btn:hover {
+    color: var(--primary-color);
+}
+
+
+/* --- Recipe Grid Layout --- */
+.recipe-grid {
+    /* Use CSS Grid to create a responsive, column layout */
+    display: grid;
+    /* This creates 4 columns when space allows, with a minimum size of 250px */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px; /* Space between the cards */
+}
+
+/* --- Individual Recipe Card --- */
+.recipe-card {
+    background-color: var(--white);
+    text-align: center;
+    overflow: hidden;
+}
+
+.card-image-container {
+    width: 100%;
+    /* Ensure the image container has a consistent aspect ratio, making a perfect square */
+    padding-top: 100%; 
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px; /* Soft rounded corners */
+}
+
+.recipe-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers the container without distortion */
+    transition: transform 0.3s ease-in-out;
+}
+
+.recipe-card:hover .recipe-image {
+    transform: scale(1.05); /* Slight zoom effect on hover */
+}
+
+.recipe-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-top: 15px;
+    padding-bottom: 10px;
+    text-decoration: none;
+    color: black;
+}
+.a{
+    text-decoration: none;
+}
+.a:hover{
+    color: gold;
+}
+.recipe-title:hover{
+    font-size: larger;
+    color: gold;
+    text-decoration: dotted gold;
+}
+
+.hero-image-section {
+    width: 100%;
+    margin-top: 0; 
+    overflow: hidden; 
+}
+
+.hero-image-container {
+    
+    height: 400px; 
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center;
+    display: block; 
+}

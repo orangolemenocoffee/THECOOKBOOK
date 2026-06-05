@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Recipe | THE COOKBOOK</title>
+  <link rel="stylesheet" href="main_st.css" />
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #fff; color: #333; }
+    h1 { margin-bottom: 10px; }
+    label { font-weight: bold; }
+    input, select, textarea, button {
+      margin-bottom: 15px;
+      padding: 8px;
+      width: 100%;
+      max-width: 500px;
+    }
+    textarea { resize: vertical; }
+    #status { font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">THE COOKBOOK</div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="./main.html">HOME</a></li>
+        <li><a href="./author.html">AUTHOR</a></li>
+        <li><a href="./proj.html">PROJECT DETAILS</a></li>
+        <li><a href="./new.html">ADD RECIPE</a></li>
+        <li><a href="./delete.html">DELETE RECIPE</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <h1>Add a New Recipe</h1>
+  <hr style="height:6px;background:red;width:70%">
+
+  <form id="recipeForm">
+    <label>Recipe Title:</label><br>
+    <input type="text" id="title" required><br>
+
+    <label>Category:</label><br>
+    <select id="category" required>
+      <option value="Pasta">Pasta</option>
+      <option value="Pizza">Pizza</option>
+      <option value="Fried">Fried</option>
+      <option value="Curries">Curries</option>
+      <option value="Drinks">Drinks</option>
+      <option value="Desserts">Desserts</option>
+      <option value="Rice">Rice</option>
+      <option value="Soups">Soups</option>
+      <option value="Snacks">Snacks</option>
+    </select><br>
+
+    <label>Description:</label><br>
+    <textarea id="description" required style="height:150px;"></textarea><br>
+
+    <label>Upload Image:</label><br>
+    <input type="file" id="image" accept="image/*" required><br>
+
+    <button type="submit">Submit Recipe</button>
+    <br>
+<button onclick="window.location.href='delete.html'" style="background:#d9534f;color:#fff;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;">
+  Go to Delete Recipes
+</button>
+    <div id="status"></div>
+    
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>
